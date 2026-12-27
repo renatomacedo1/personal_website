@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Renato Macedo - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .tab-active {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+    .tab-inactive:hover {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+    .btn-primary {
+      background-color: #2563eb;
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-secondary {
+      border: 1px solid #bfdbfe;
+      background-color: white;
+      color: #1d4ed8;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+    .btn-secondary:hover {
+      background-color: #eff6ff;
+    }
+    .project-card {
+      border-left: 4px solid #2563eb;
+      background-color: white;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .timeline-item {
+      border-left: 4px solid #2563eb;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .fact-card {
+      border-left: 4px solid #2563eb;
+      background-color: white;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="border-b bg-white">
+    <div class="max-w-screen-xl mx-auto px-6 py-6 flex flex-col md:flex-row md:items-center md:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold">Renato Macedo</h1>
+        <p class="text-gray-600">
+          Software Engineer · Business Applications, .NET & Computer Vision
+        </p>
+      </div>
+      <nav class="mt-4 md:mt-0 flex flex-wrap gap-2 md:gap-6">
+        <button onclick="setTab('overview')" class="px-3 py-2 rounded-lg text-sm font-medium tab-inactive">Overview</button>
+        <button onclick="setTab('portfolio')" class="px-3 py-2 rounded-lg text-sm font-medium tab-inactive">Projects</button>
+        <button onclick="setTab('cv')" class="px-3 py-2 rounded-lg text-sm font-medium tab-inactive">CV</button>
+        <button onclick="setTab('contact')" class="px-3 py-2 rounded-lg text-sm font-medium tab-inactive">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="flex-grow w-full max-w-screen-xl mx-auto px-6 py-16">
+    <!-- Overview -->
+    <div id="overview" class="space-y-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+        <div class="relative md:col-span-1 h-80 md:h-[420px] rounded-3xl overflow-hidden shadow-xl">
+          <img src="/renato_bw.png" alt="Renato Macedo" class="absolute inset-0 w-full h-full object-cover object-top scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/30 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="md:col-span-2 relative z-10 lg:pl-8">
+          <span class="inline-block mb-4 rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">
+            Open to full-time software engineering roles · Remote / Hybrid (North of Portugal)
+          </span>
+
+          <h2 class="text-3xl font-bold mb-4 text-gray-900">
+            I build software that replaces spreadsheets, paperwork and manual
+            processes with <span class="text-blue-600">applications people actually use every day.</span>
+          </h2>
+
+          <p class="text-gray-600 mb-6">
+            Software engineer with 5+ years building business and industrial
+            applications. As sole developer, I designed and built a planning and
+            operations platform that replaced Excel-based workflows and has been
+            in daily use by ~20 staff since 2021. I also built computer-vision
+            solutions (YOLOv5/YOLOv8) in two industrial R&D projects, from model
+            training tools in C#/.NET to a real-time defect-detection pipeline
+            in Python.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="/Renato Macedo - CV 2026.pdf" class="btn-primary" download>Download CV</a>
+            <button onclick="setTab('portfolio')" class="btn-secondary">See projects</button>
+            <a href="https://linkedin.com/in/renato-macedo-profile" target="_blank" class="btn-secondary">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="fact-card">
+          <div class="text-2xl font-bold text-blue-600">5+ years</div>
+          <div class="text-gray-600 text-sm mt-1">Software development for industrial and engineering operations</div>
+        </div>
+        <div class="fact-card">
+          <div class="text-2xl font-bold text-blue-600">Since 2021</div>
+          <div class="text-gray-600 text-sm mt-1">Planning platform I built is still used daily by ~20 staff</div>
+        </div>
+        <div class="fact-card">
+          <div class="text-2xl font-bold text-blue-600">2 R&D projects</div>
+          <div class="text-gray-600 text-sm mt-1">Industrial computer vision with YOLOv5 / YOLOv8</div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-6 text-gray-900">What I work on</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-2">Business Applications & Process Automation</h3>
+            <p class="text-gray-600">Internal tools that replace spreadsheets and manual workflows: scheduling, resource allocation, maintenance tracking and reporting, built with the people 
+who use them.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-2">Backend & Databases</h3>
+            <p class="text-gray-600">Server-side applications, authentication and data models in C#/.NET, Node.js and Python, on SQL Server, PostgreSQL, MySQL and MongoDB.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-2">Industrial Computer Vision</h3>
+            <p class="text-gray-600">Image capture, labelling and YOLO model training inside desktop applications, and real-time processing pipelines in Python with multiprocessing.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-2">IT Infrastructure</h3>
+            <p class="text-gray-600">Active Directory, Microsoft 365, Windows Server and user support for day-to-day company operations.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 text-sm text-gray-500">
+          Tech stack: C# · .NET / Windows Forms / ASP.NET · VB.NET · Python · JavaScript · Node.js / Express · Next.js · React · SQL Server · PostgreSQL · MySQL · MongoDB · YOLOv5 / YOLOv8
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-blue-100">
+        <h3 class="text-lg font-semibold mb-2">Also available for freelance projects and training</h3>
+        <p class="text-gray-600 mb-4">
+          Custom business applications and process automation for companies in
+          Alto Minho and beyond, and technical training as a certified trainer
+          (CCP).
+        </p>
+        <button onclick="setTab('contact')" class="btn-secondary">Get in touch</button>
+      </div>
+    </div>
+
+    <!-- Portfolio -->
+    <div id="portfolio" class="space-y-10 hidden">
+      <h2 class="text-3xl font-bold">Projects</h2>
+
+      <p class="text-gray-600 mb-2">
+        Selected projects, presented by problem, approach and outcome. Some were
+        developed under confidentiality agreements, so descriptions are kept at
+        a general level.
+      </p>
+
+      <div class="project-card">
+        <h3 class="text-xl font-semibold mb-2">Planning & Operations Platform</h3>
+        <p class="text-gray-600 mb-2"><strong>Context:</strong> An engineering and inspection company coordinating technicians, equipment and maintenance through spreadsheets.</p>
+        <p class="text-gray-600 mb-2 whitespace-pre-line"><strong>Solution:</strong> As sole developer, I designed, built and deployed a web platform that replaced Excel-based planning with 
+centralised scheduling and resource allocation. I owned the full lifecycle: requirements with users, data model, authentication, deployment, backups and support.</p>
+        <p class="text-gray-600 mb-4"><strong>Technologies:</strong> Node.js, Express, Handlebars, MongoDB, JWT</p>
+        <ul class="list-disc list-inside text-gray-600 mb-4">
+          <li>In production since 2021 and still used daily by ~20 technical and management staff</li>
+          <li>Scheduling and resource allocation with conflict prevention to reduce equipment and technician downtime</li>
+          <li>Maintenance notifications and event tracking for equipment failures, audits and disruptions</li>
+          <li>Reporting and data export for operational analysis</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <h3 class="text-xl font-semibold mb-2">Computer Vision Module — Industrial R&D Consortium</h3>
+        <p class="text-gray-600 mb-2"><strong>Context:</strong> A multi-company R&D project funded under Portugal’s Recovery and Resilience Plan (PRR): a desktop application to train 
+object-detection models and use detections to drive an AGV-mounted robot.</p>
+        <p class="text-gray-600 mb-2 whitespace-pre-line"><strong>Solution:</strong> I developed the computer-vision module of the C#/.NET (Windows Forms) application, covering the full 
+YOLOv8 workflow inside the app, and implemented the communication layer with the robot according to the integration specification.</p>
+        <p class="text-gray-600 mb-4"><strong>Technologies:</strong> C#, .NET, Windows Forms, YOLOv8</p>
+        <ul class="list-disc list-inside text-gray-600 mb-4">
+          <li>Image capture, annotation/labelling tools and model training in a single desktop application</li>
+          <li>Robot communication layer implemented from the integration specification</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <h3 class="text-xl font-semibold mb-2">Real-Time Defect Detection (NDA)</h3>
+        <p class="text-gray-600 mb-2"><strong>Context:</strong> An industrial partner needed automatic detection and classification of defects in fruit, in real time.</p>
+        <p class="text-gray-600 mb-2 whitespace-pre-line"><strong>Solution:</strong> In a team of four, I co-developed a Python computer-vision system with a multiprocessing pipeline. I 
+worked directly with the partner company’s team and evaluated alternative approaches to meet real-time throughput requirements and to track rotating fruit so that each defect is counted only 
+once.</p>
+        <p class="text-gray-600 mb-4"><strong>Technologies:</strong> Python, YOLOv5, multiprocessing</p>
+      </div>
+
+      <div class="project-card">
+        <h3 class="text-xl font-semibold mb-2">StylePicker</h3>
+        <p class="text-gray-600 mb-2"><strong>Context:</strong> Personal product: an outfit planner app.</p>
+        <p class="text-gray-600 mb-2 whitespace-pre-line"><strong>Solution:</strong> Designed, built and published a consumer app on Google Play and the App Store, including in-app premium 
+purchases.</p>
+        <p class="text-gray-600 mb-4"><strong>Technologies:</strong> Next.js</p>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-blue-100">
+        <h3 class="text-lg font-semibold mb-2 text-blue-600">Need something similar for your business?</h3>
+        <p class="text-gray-600 mb-4">
+          I take on freelance projects in business applications and process automation.
+        </p>
+        <button onclick="setTab('contact')" class="btn-secondary">Get in touch</button>
+      </div>
+    </div>
+
+    <!-- CV -->
+    <div id="cv" class="space-y-10 hidden">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h2 class="text-3xl font-bold">Curriculum Vitae</h2>
+        <a href="/Renato Macedo - CV 2026.pdf" class="btn-primary" download>Download PDF</a>
+      </div>
+
+      <div class="timeline-item">
+        <h3 class="text-xl font-semibold">Software Engineer – ISQCTAG Automotive Technologies</h3>
+        <span class="text-sm text-gray-500">2023 – 2025</span>
+        <p class="text-sm italic text-gray-500 mb-3">Invited back by the company after Devoteam. Role ended when the company discontinued in-house software development.</p>
+        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-2">
+          <li>Developed the computer-vision module of a C#/.NET (Windows Forms) desktop application for a multi-company R&D consortium project funded under Portugal’s Recovery and Resilience 
+Plan (PRR).</li>
+          <li>Built the full YOLOv8 workflow in the application: image capture, annotation/labelling tools, and model training.</li>
+          <li>Implemented the communication layer with an AGV-mounted robot according to the integration specification, so that detected objects could drive robot motion.</li>
+          <li>Co-developed, in a team of four, a Python computer-vision system (YOLOv5) for real-time detection and classification of defects in fruit, in partnership with an external 
+company.</li>
+          <li>Worked directly with the partner company’s team; evaluated alternative approaches to meet real-time throughput requirements and to track rotating fruit so each defect is counted 
+only once (multiprocessing pipeline).</li>
+          <li>Maintained and enhanced business-critical applications used in daily operations.</li>
+          <li>Supported internal IT infrastructure (Active Directory, Microsoft 365, Windows Server) and planned the Wi-Fi network for new facilities (access point selection and 
+placement).</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3 class="text-xl font-semibold">Full Stack Developer – Devoteam</h3>
+        <span class="text-sm text-gray-500">2022 – 2023</span>
+        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-2">
+          <li>Hired for a client project that was cancelled before kickoff; completed the Devoteam Academy backend track (Node.js, React, Redis) while awaiting allocation. Contract ended as 
+no client project became available.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3 class="text-xl font-semibold">Software Developer – ISQ / ISQCTAG</h3>
+        <span class="text-sm text-gray-500">2020 – 2022</span>
+        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-2">
+          <li>As sole developer, designed and built a planning and operations management platform (Node.js, Express, Handlebars, MongoDB) — in production since 2021 and still used daily by 
+~20 technical and management staff.</li>
+          <li>Replaced Excel-based planning with centralised scheduling, resource allocation, maintenance tracking and reporting; added conflict prevention to reduce equipment and technician 
+downtime.</li>
+          <li>Built event tracking for equipment failures, audits and disruptions, giving management visibility into the causes of delays.</li>
+          <li>Owned the full lifecycle: requirements with users, data model, JWT authentication, automated production backups, deployment and support.</li>
+          <li>Developed enterprise features in VB.NET/ASP.NET and optimised SQL Server queries and stored procedures.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3 class="text-xl font-semibold">Education & Certifications</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-2">
+          <li>BSc in Computer Engineering — Instituto Politécnico de Viana do Castelo (2019)</li>
+          <li>Certified Trainer — Certificado de Competências Pedagógicas (CCP) (2026)</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3 class="text-xl font-semibold">Languages</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-2">
+          <li>Portuguese (native)</li>
+          <li>English (professional working proficiency)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div id="contact" class="space-y-10 hidden">
+      <h2 class="text-3xl font-bold">Contact</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-blue-600">
+          <h3 class="text-lg font-semibold mb-2">Recruiters & hiring managers</h3>
+          <p class="text-gray-600 mb-4">
+            I’m open to full-time software engineering roles, remote or hybrid
+            in the North of Portugal.
+          </p>
+          <a href="/Renato Macedo - CV 2026.pdf" class="btn-primary" download>Download CV</a>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="text-lg font-semibold mb-2">Businesses</h3>
+          <p class="text-gray-600">
+            Freelance projects in business applications and process automation,
+            and technical training as a certified trainer (CCP).
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <p class="flex items-center gap-3">
+          <i class="fas fa-envelope"></i>
+          <a class="text-blue-600 underline hover:text-blue-800" href="mailto:renato_macedo_1@hotmail.com">
+            renato_macedo_1@hotmail.com
+          </a>
+        </p>
+
+        <p class="flex items-center gap-3">
+          <i class="fab fa-linkedin"></i>
+          <a class="text-blue-600 underline hover:text-blue-800" href="https://linkedin.com/in/renato-macedo-profile" target="_blank">
+            LinkedIn
+          </a>
+        </p>
+
+        <p class="flex items-center gap-3">
+          <i class="fab fa-github"></i>
+          <a class="text-blue-600 underline hover:text-blue-800" href="https://github.com/renatomacedo1" target="_blank">
+            GitHub
+          </a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t bg-gradient-to-r from-blue-50 via-blue-100 to-blue-50">
+    <div class="max-w-screen-xl mx-auto px-6 py-6 text-sm text-gray-600">
+      Software Engineer · Alto Minho, Portugal · Open to full-time roles (remote / hybrid)
+    </div>
+  </footer>
+
+  <script>
+    function setTab(tabId) {
+      const tabs = ['overview', 'portfolio', 'cv', 'contact'];
+      tabs.forEach(tab => {
+        const el = document.getElementById(tab);
+        if (tab === tabId) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // Set default tab
+    setTab('overview');
+  </script>
+</body>
+</html>
