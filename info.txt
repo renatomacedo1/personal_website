@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const CV_PDF = "/Renato Macedo - CV 2026.pdf";
+const CV_PDF = "Renato Macedo - CV 2026.pdf";
 const LINKEDIN = "https://linkedin.com/in/renato-macedo-profile";
 const GITHUB = "https://github.com/renatomacedo1";
 const EMAIL = "renato_macedo_1@hotmail.com";
@@ -417,14 +417,14 @@ function Contact() {
 
       <div className="space-y-4">
         <p className="flex items-center gap-3">
-          <img src="/email.svg" alt="Email" className="w-5 h-5" />
+          <img src="email.svg" alt="Email" className="w-5 h-5" />
           <a className="text-blue-600 underline hover:text-blue-800" href={`mailto:${EMAIL}`}>
             {EMAIL}
           </a>
         </p>
 
         <p className="flex items-center gap-3">
-          <img src="/linkedin.svg" alt="LinkedIn" className="w-5 h-5" />
+          <img src="linkedin.svg" alt="LinkedIn" className="w-5 h-5" />
           <a
             className="text-blue-600 underline hover:text-blue-800"
             href={LINKEDIN}
@@ -436,7 +436,7 @@ function Contact() {
         </p>
 
         <p className="flex items-center gap-3">
-          <img src="/github.svg" alt="GitHub" className="w-5 h-5" />
+          <img src="github.svg" alt="GitHub" className="w-5 h-5" />
           <a
             className="text-blue-600 underline hover:text-blue-800"
             href={GITHUB}
